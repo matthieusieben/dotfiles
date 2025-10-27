@@ -30,7 +30,6 @@ bindkey "^X^_" redo
 alias hsync="fc -RI"
 alias clock="tty-clock -c"
 alias p="pnpm"
-alias want="gh copilot suggest -t shell"
 
 # PATH aliases are set here because .zshenv is loaded too early
 export PATH="/opt/homebrew/opt/curl/bin:$PATH"

@@ -18,3 +18,5 @@ export DB_POSTGRES_URL="postgresql://msi:@localhost:5432/bluesky"
 export REDIS_TEST_HOST="127.0.0.1:6379"
 export REDIS_HOST="127.0.0.1:6379"
 
+# Resolves issues with Ansible forking
+export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES

@@ -21,3 +21,4 @@ Symling the files from this directory:
 - `cd; ln -s /absolute/path/to/dotfiles/.zshrc`
 - `cd; ln -s /absolute/path/to/dotfiles/.zshenv` (make sore to edit the `DEFAULT_USER`)
 - `cd ~/.config; ln -s /absolute/path/to/dotfiles/config/htop`
+- `cd ~/.config; ln -s /absolute/path/to/dotfiles/config/starship.toml`
