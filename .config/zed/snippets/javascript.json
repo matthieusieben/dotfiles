@@ -1,0 +1,54 @@
+{
+  "ESlint disable": {
+    "prefix": "eslint-disable",
+    "body": ["/* eslint-disable */"],
+    "description": "Disable ESLint for the entire file",
+  },
+  "ESlint disable rule": {
+    "prefix": "eslint-disable",
+    "body": ["/* eslint-disable ${1:rule-name} */"],
+    "description": "Disable a specific ESLint rule for the entire file",
+  },
+  "ESlint enable": {
+    "prefix": "eslint-enable",
+    "body": ["/* eslint-enable */"],
+    "description": "Re-enable ESLint for the entire file",
+  },
+  "ESlint enable rule": {
+    "prefix": "eslint-enable",
+    "body": ["/* eslint-enable ${1:rule-name} */"],
+    "description": "Re-enable a specific ESLint rule for the entire file",
+  },
+
+  "ESlint disable next line": {
+    "prefix": "eslint-disable-next-line",
+    "body": ["// eslint-disable-next-line"],
+    "description": "Disable ESLint for the next line",
+  },
+  "ESlint disable next line rule": {
+    "prefix": "eslint-disable-next-line",
+    "body": ["// eslint-disable-next-line ${1:rule-name}"],
+    "description": "Disable a specific ESLint rule for the next line",
+  },
+  // "ESlint enable next line": {
+  //   "prefix": "eslint-enable-next-line",
+  //   "body": ["// eslint-enable-next-line"],
+  //   "description": "Re-enable ESLint for the next line"
+  // },
+  // "ESlint enable next line rule": {
+  //   "prefix": "eslint-enable-next-line",
+  //   "body": ["// eslint-enable-next-line ${1:rule-name}"],
+  //   "description": "Re-enable a specific ESLint rule for the next line"
+  // },
+
+  // "ESlint disable line": {
+  //   "prefix": "eslint-disable-line",
+  //   "body": ["// eslint-disable-line"],
+  //   "description": "Disable ESLint for the current line"
+  // },
+  // "ESlint disable line rule": {
+  //   "prefix": "eslint-disable-line",
+  //   "body": ["// eslint-disable-line ${1:rule-name}"],
+  //   "description": "Disable a specific ESLint rule for the current line"
+  // }
+}

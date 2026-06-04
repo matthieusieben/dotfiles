@@ -1,0 +1,32 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+  {
+    "bindings": {
+      "cmd-shift-enter": "zed::ToggleFullScreen",
+      "cmd-t": "terminal_panel::Toggle",
+    },
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "alt-q": "editor::Rewrap",
+      "cmd-/": "editor::ToggleComments",
+      "cmd-m": "editor::MoveToEnclosingBracket",
+      "cmd-shift-m": "editor::SelectLargerSyntaxNode",
+      "cmd-shift-d": "editor::DuplicateLineDown",
+    },
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "cmd-enter": "workspace::ToggleZoom",
+      "cmd-shift-d": "pane::SplitHorizontal",
+    },
+  },
+]
