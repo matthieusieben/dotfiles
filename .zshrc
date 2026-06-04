@@ -1,7 +1,13 @@
 source /opt/homebrew/share/antigen/antigen.zsh
 antigen init ~/.antigenrc
 
-eval "$(starship init zsh)"
+# eval "$(starship init zsh)"
+
+# PATH aliases are set here because .zshenv is loaded too early
+export PATH="/Users/msi/.local/bin:$PATH"
+export PATH="$HOME/bin:$PATH"
+export PATH="$HOME/go/bin:$PATH"
+#export PATH="/opt/homebrew/opt/node@20/bin:$PATH"
 
 # Oh My Zsh
 CASE_SENSITIVE="true"
@@ -30,10 +36,16 @@ bindkey "^X^_" redo
 alias hsync="fc -RI"
 alias clock="tty-clock -c"
 alias p="pnpm"
+alias y="yarn"
+alias lsa='gls -lah --hyperlink=always --color=auto'
+alias l='gls -lah --hyperlink=always --color=auto'
+alias ll='gls -lh --hyperlink=always --color=auto'
+alias la='gls -lAh --hyperlink=always --color=auto'
+alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 
-# PATH aliases are set here because .zshenv is loaded too early
-export PATH="/opt/homebrew/opt/curl/bin:$PATH"
-export PATH="/opt/homebrew/opt/node@18/bin:$PATH"
-export PATH="$HOME/bin:$PATH"
-export PATH="$HOME/go/bin:$PATH"
+if command -v add-osc-8-hyperlink >/dev/null 2>&1
+then
+    alias gss='git status --short | add-osc-8-hyperlink'
+fi
+
 
