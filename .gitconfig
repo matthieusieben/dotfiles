@@ -1,0 +1,45 @@
+[alias]
+	aa = add --all
+	aliases = !git config --list | grep alias | cut -c 7-
+	ap = add --patch
+	ca = commit --amend
+	ci = commit
+	co = checkout
+	co-pr = !sh -c 'git fetch origin pull/$1/head:pr/$1 && git checkout pr/$1' -
+
+[user]
+	# name = Matthieu Sieben
+	# email = matthieu.sieben@gmail.com
+	# signingkey = /Users/msi/.ssh/id_ed25519.pub
+
+[apply]
+	whitespace = fix
+
+[push]
+	autoSetupRemote = true
+
+[rebase]
+	autosquash = true
+
+[gpg]
+	format = ssh
+
+[commit]
+	gpgsign = true
+
+[tag]
+	gpgsign = true
+
+[gpg "ssh"]
+	# allowedSignersFile = /Users/msi/.config/git/allowed_signers
+
+[url "git@github.com:"]
+	insteadOf = https://github.com/
+
+[credential "https://github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
