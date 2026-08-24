@@ -32,6 +32,9 @@ setopt hist_reduce_blanks
 setopt hist_beep
 bindkey "^X^_" redo
 
+# Zsh (completion)
+fpath=(~/.zsh/completions $fpath)
+
 # Aliases
 alias hsync="fc -RI"
 alias clock="tty-clock -c"
@@ -47,5 +50,3 @@ if command -v add-osc-8-hyperlink >/dev/null 2>&1
 then
     alias gss='git status --short | add-osc-8-hyperlink'
 fi
-
-
