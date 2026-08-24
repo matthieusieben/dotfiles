@@ -1,15 +1,19 @@
 source /opt/homebrew/share/antigen/antigen.zsh
 antigen init ~/.antigenrc
 
-# eval "$(starship init zsh)"
+# Prompt
+if command -v starship >/dev/null 2>&1
+then
+    eval "$(starship init zsh)"
+fi
 
 # PATH aliases are set here because .zshenv is loaded too early
 export PATH="/Users/msi/.local/bin:$PATH"
 export PATH="$HOME/bin:$PATH"
 export PATH="$HOME/go/bin:$PATH"
-#export PATH="/opt/homebrew/opt/node@20/bin:$PATH"
 
-# Oh My Zsh
+# Oh My ZSH!
+ZSH_COMPDUMP="$ZSH_CACHE_DIR/.zcompdump"
 CASE_SENSITIVE="true"
 # HYPHEN_INSENSITIVE="true"
 # DISABLE_LS_COLORS="true"
@@ -32,9 +36,6 @@ setopt hist_reduce_blanks
 setopt hist_beep
 bindkey "^X^_" redo
 
-# Zsh (completion)
-fpath=(~/.zsh/completions $fpath)
-
 # Aliases
 alias hsync="fc -RI"
 alias clock="tty-clock -c"
@@ -49,4 +50,8 @@ alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 if command -v add-osc-8-hyperlink >/dev/null 2>&1
 then
     alias gss='git status --short | add-osc-8-hyperlink'
+fi
+
+if [[ -f ~/.zshrc.local ]]; then
+  source ~/.zshrc.local
 fi
