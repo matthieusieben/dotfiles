@@ -2,9 +2,12 @@
 
 "$schema" = 'https://starship.rs/config-schema.json'
 
-add_newline = false
+add_newline = true
 command_timeout = 1000
 format = '$os$all'
+
+[character]
+# success_symbol = '[➜](bold green)' # The 'success_symbol' segment is being set to '➜' with the color 'bold green'
 
 [os]
 format = '[$symbol](bold white) '
@@ -15,6 +18,10 @@ Windows = ''
 Arch = '󰣇'
 Ubuntu = ''
 Macos = '󰀵'
+
+[aws]
+disabled = true
+symbol = '🅰 '
 
 [username]
 disabled = false
@@ -29,19 +36,62 @@ ssh_only = true
 format = 'on [$hostname](bold yellow) '
 
 [directory]
-truncation_length = 12
-truncation_symbol = '…/'
-home_symbol = '󰋜 ~'
+use_logical_path = true
+format = 'at [$path]($style)[$read_only]($read_only_style) '
 read_only_style = '197'
 read_only = '  '
-format = 'at [$path]($style)[$read_only]($read_only_style) '
+truncate_to_repo = false
+truncation_length = 4
+truncation_symbol = '…/'
+home_symbol = '󰋜 ~'
+substitutions = [
+  # { from = "~/Github/bluesky-social/atproto", to = "<atproto>" },
+  { from = "~/Github/", to = "󰳏/" },
+]
+
+[package]
+disabled = true
+symbol = '󰏗 '
+format = '[$symbol$version]($style) '
+display_private = false
+
+[git_commit]
+disabled = false
+only_detached = true
+commit_hash_length = 8
+tag_disabled = false
+# tag_symbol = '🔖 '
 
 [git_branch]
 disabled = false
-symbol = ''
+symbol = ' '
+format = '[$symbol$branch(:$remote_branch)]($style) '
+# always_show_remote = true
+# ignore_branches = ['master', 'main']
 
 [git_status]
 disabled = false
+# stashed = ''
+style =  'bold yellow'
+use_git_executable = true
+ignore_submodules = true
+format = '([$all_status$ahead_behind]($style) )'
+# staged = '[++\($count\)](green)'
+ahead = '⇡${count}'
+diverged = '⇕⇡${ahead_count}⇣${behind_count}'
+behind = '⇣${count}'
+
+[git_state]
+format = '[\($state( $progress_current of $progress_total)\)]($style) '
+cherry_pick = '[🍒 PICKING](bold red)'
+
+[git_metrics]
+disabled = false
+ignore_submodules = true
+# only_nonzero_diffs = false
+added_style = 'bold blue'
+deleted_style = 'bold purple'
+# format = '[+$added]($added_style)/[-$deleted]($deleted_style) '
 
 [pulumi]
 disabled = false
@@ -67,12 +117,14 @@ disabled = true
 [python]
 disabled = true
 
-[aws]
+[gcloud]
 disabled = true
-symbol = '🅰 '
+symbol = '️🇬️ '
+# format = 'on [$symbol$account(@$domain)(\($project\))]($style) '
 
-[package]
-disabled = true
+[gcloud.region_aliases]
+us-central1 = 'uc1'
+asia-northeast1 = 'an1'
 
 [nodejs]
 disabled = false
@@ -84,3 +136,20 @@ disabled = true
 
 [terraform]
 disabled = true
+
+[localip]
+disabled = true
+ssh_only = false
+
+[status]
+disabled = true
+
+[sudo]
+disabled = true
+symbol = '👩‍💻 '
+
+[time]
+disabled = true
+time_format = '%T'
+utc_time_offset = 'Europe/Berlin'
+format= '[\[$time\]]($style) '
