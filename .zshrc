@@ -62,10 +62,12 @@ fi
 # Git: tidy the current repo, then list what still needs a manual look.
 # `git worktree prune` must run before gbda/gbds: branches held by deleted
 # worktrees are marked `+` and refused by `git branch -d/-D` until pruned.
+# No omz aliases in here (gfa, gbg): antigen zcompiles this file in a shell
+# where they aren't defined, so they'd never expand. Functions are fine.
 gtidy() {
-    gfa && git worktree prune && gbda && gbds && git gc || return
+    git fetch --all --tags --prune --jobs=10 && git worktree prune && gbda && gbds && git gc || return
     print "\n== branches with gone upstream (gbgD to force-delete) =="
-    gbg
+    LANG=C git branch -vv | grep ': gone\]'
     print "\n== worktrees =="
     git worktree list
 }
