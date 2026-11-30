@@ -36,6 +36,13 @@ setopt hist_reduce_blanks
 setopt hist_beep
 bindkey "^X^_" redo
 
+# Claude Code's Bash tool runs zsh: make unquoted $var word-split and
+# unmatched globs (e.g. `?` in URLs) pass through literally, like bash
+if [[ -n $CLAUDECODE ]]; then
+    setopt sh_word_split
+    unsetopt nomatch
+fi
+
 # Aliases
 alias hsync="fc -RI"
 alias clock="tty-clock -c"
@@ -51,6 +58,17 @@ if command -v add-osc-8-hyperlink >/dev/null 2>&1
 then
     alias gss='git status --short | add-osc-8-hyperlink'
 fi
+
+# Git: tidy the current repo, then list what still needs a manual look.
+# `git worktree prune` must run before gbda/gbds: branches held by deleted
+# worktrees are marked `+` and refused by `git branch -d/-D` until pruned.
+gtidy() {
+    gfa && git worktree prune && gbda && gbds && git gc || return
+    print "\n== branches with gone upstream (gbgD to force-delete) =="
+    gbg
+    print "\n== worktrees =="
+    git worktree list
+}
 
 if [[ -f ~/.zshrc.local ]]; then
   source ~/.zshrc.local

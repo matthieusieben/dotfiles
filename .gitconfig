@@ -8,9 +8,9 @@
 	co-pr = !sh -c 'git fetch origin pull/$1/head:pr/$1 && git checkout pr/$1' -
 
 [user]
-	# name = Matthieu Sieben
-	# email = matthieu.sieben@gmail.com
-	# signingkey = /Users/msi/.ssh/id_ed25519.pub
+	name = Matthieu Sieben
+	email = matthieusieben@users.noreply.github.com
+	signingkey = /Users/msi/.ssh/id_ed25519.pub
 
 [apply]
 	whitespace = fix
@@ -31,7 +31,7 @@
 	gpgsign = true
 
 [gpg "ssh"]
-	# allowedSignersFile = /Users/msi/.config/git/allowed_signers
+	allowedSignersFile = /Users/msi/.config/git/allowed_signers
 
 [url "git@github.com:"]
 	insteadOf = https://github.com/
@@ -43,3 +43,7 @@
 [credential "https://gist.github.com"]
 	helper =
 	helper = !/opt/homebrew/bin/gh auth git-credential
+[includeIf "gitdir:~/Github/bluesky-social/"]
+	path = ~/.gitconfig-bluesky
+[init]
+	defaultBranch = main

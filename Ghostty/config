@@ -42,7 +42,7 @@ adjust-cell-height = -5%
 macos-auto-secure-input = true
 
 scrollback-limit = 1000000000
-shell-integration-features = ssh-terminfo,ssh-env
+shell-integration-features = ssh-terminfo,ssh-env,sudo
 
 keybind = super+enter=toggle_split_zoom
 keybind = super+shift+enter=toggle_fullscreen
